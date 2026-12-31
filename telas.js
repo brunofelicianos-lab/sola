@@ -224,6 +224,7 @@ tela.addEventListener("change", e => { if (e.target.dataset.l) { marcaLeitura(e.
   try { [BIBLIA, MCHEYNE] = await Promise.all(["data/biblia.json", "data/mcheyne.json"].map(u => fetch(u).then(r => { if (!r.ok) throw r.status; return r.json(); }))); }
   catch { $("#abrindo").innerHTML = `<p>Não consegui carregar a Bíblia. Verifique a internet e abra o app de novo.</p>`; return; }
   PAL_REF = PALAVRAS.map(p => { const r = lerRef(p[4]); return [r[0], r[1], r[3]].join("."); });
+  if (!Object.keys(S.shorts).length) { for (const s of SUGESTOES) for (const [id, titulo] of s.v) S.shorts[id] = { t: 1, titulo, canal: s.canal }; grava(); }   // aparelho novo já vem com os pregadores sugeridos
   acrescenta(6); $("#abrindo").remove(); addEventListener("hashchange", rota); rota();
   navigator.storage?.persist?.(); navigator.serviceWorker?.register("sw.js").catch(() => { });
 })();

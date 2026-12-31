@@ -1,4 +1,4 @@
-// Sugestões de Shorts do YouTube, por pregador. Só entram no feed quando a pessoa adiciona. [código do vídeo, título]
+// Sugestões de Shorts do YouTube, por pregador. Já vêm no feed em aparelho novo; a pessoa tira o que não quiser. [código do vídeo, título]
 const SUGESTOES = [
   { canal: "Augustus Nicodemus", v: [
     ["wyXQ-_U3iPc", "Como saber se sou salvo?"], ["rHrhudTDZxQ", "Qual a maneira correta de orar?"], ["n5gVD7KTxa8", "Como se aproximar de Deus?"], ["swbHsgOvay8", "De onde vem o termo Filho do Homem?"],
