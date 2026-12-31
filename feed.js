@@ -11,7 +11,7 @@ const ICONES = {
 };
 const ic = n => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONES[n]}</svg>`;
 const ROTULO = { verso: "Versículo", quiz: "Você lembra?", onde: "De onde é?", cena: "Cena", pergunta: "Para meditar", devocional: "Devocional", catecismo: "Breve Catecismo", oracao: "Um minuto de oração", lembranca: "Você curtiu", plano: "Leitura do plano", palavra: "No original", contexto: "Por trás do texto", video: "Pregação", short: "Short do YouTube", memo: "Memorizar", serie: "Série" };
-const PESO = { video: 3.6, short: 3.6, palavra: 3.6, contexto: 3.4, verso: 3.6, quiz: 1.7, onde: 1.1, cena: 2.4, pergunta: 1.1, devocional: 1, catecismo: 1.1, oracao: .8, lembranca: .8 };
+const PESO = { video: 3.6, short: 3.6, palavra: 3.6, contexto: 3.4, verso: 3.6, quiz: 1.7, onde: 1.1, cena: 2.4, pergunta: 1.1, devocional: 1, catecismo: 1.1, oracao: 1.6, lembranca: .8 };
 const LINGUA = { h: "hebraico", g: "grego", a: "aramaico" }, RIOS = ["rio1", "rio2"], ABERTURA = ["video", "palavra", "devocional", "contexto"];
 const NOMES_CEN = Object.keys(CENARIOS);
 
@@ -64,6 +64,7 @@ function criaCartao(tipo) {
   else if (tipo === "cena") { const x = inedito(tipo, CENAS, x => x[1]); c.id = "cena:" + x[1]; c.ref = lerRef(x[1]); c.texto = x[0]; }
   else if (tipo === "catecismo") { const x = inedito(tipo, CATECISMO, x => x[0]); c.id = "catecismo:" + x[0]; c.n = x[0]; c.texto = x[1]; c.resp = x[2]; }
   else if (tipo === "pergunta") { const i = inedito(tipo, DEVOCIONAIS.map((_, i) => i), x => x), q = 3 + Math.floor(Math.random() * 2), d = DEVOCIONAIS[i]; c.id = `pergunta:${d[1]}:${q}`; c.ref = lerRef(d[1]); c.texto = d[q]; }
+  else if (tipo === "oracao" && Math.random() < .7) { const x = inedito("loc", ORAR.filter(x => x[1].length < 360), x => x[0]); c.id = "oracao:" + x[0]; c.loc = c.titulo = x[0]; c.texto = x[1]; }
   else if (tipo === "oracao") { const i = inedito(tipo, DEVOCIONAIS.map((_, i) => i), x => x), d = DEVOCIONAIS[i]; c.id = "oracao:" + d[1]; c.ref = lerRef(d[1]); c.texto = d[5]; }
   else if (tipo === "devocional") { const hoje = !S.diario[dataISO()]?.ok, i = hoje ? devocionalDe(dataISO()) : inedito(tipo, DEVOCIONAIS.map((_, i) => i), x => x), d = DEVOCIONAIS[i]; c.id = "devocional:" + d[1]; c.dev = i; c.hoje = hoje; c.ref = lerRef(d[1]); c.titulo = d[0]; c.texto = d[2]; }
   else if (tipo === "memo") { const k = proximoMemo()[0]; c.id = "memo:" + k; c.memo = k; c.ref = lerRef(k); c.texto = textoRef(c.ref); }
@@ -106,7 +107,7 @@ function acrescenta(n = 5) {
     el.className = `cartao t-${c.tipo}${c.serie ? " t-contexto" : c.epi ? " t-epi" : ""}`;
     const on = (g) => S[g][c.id] && !S[g][c.id].x;
     const guardavel = !["plano", "memo"].includes(c.tipo);
-    el.innerHTML = `<canvas></canvas>${fundo(c)}<div class="miolo"><p class="selo">${c.serie ? `${esc(SERIES.find(s => s.id === c.serie).nome)}, dia ${c.ep + 1}` : c.epi ? esc(c.titulo) : ROTULO[c.tipo]}${c.pal ? ", em " + LINGUA[c.pal[2]] : ""}</p>${corpo(c)}</div>
+    el.innerHTML = `<canvas></canvas>${fundo(c)}<div class="miolo"><p class="selo">${c.serie ? `${esc(SERIES.find(s => s.id === c.serie).nome)}, dia ${c.ep + 1}` : c.epi ? esc(c.titulo) : c.loc ? `Livro de Oração Comum<br>${esc(c.loc)}` : ROTULO[c.tipo]}${c.pal ? ", em " + LINGUA[c.pal[2]] : ""}</p>${corpo(c)}</div>
       <div class="trilho">${guardavel ? `<button data-f="curtir" aria-pressed="${!!on("curtidas")}" aria-label="Curtir">${ic("coracao")}<span>Curtir</span></button>
       <button data-f="salvar" aria-pressed="${!!on("salvos")}" aria-label="Salvar">${ic("salvar")}<span>Salvar</span></button>
       <button data-f="anotar" aria-label="Anotar">${ic("nota")}<span>Anotar</span></button>

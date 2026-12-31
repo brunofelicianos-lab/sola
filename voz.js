@@ -28,6 +28,7 @@ function textosDaVoz() {   // tudo o que vale gravar, sem repetir
   for (const x of CONTEXTOS) l.push(x.t + ".", ...x.p);
   for (const s of SERIES) for (const x of s.e) l.push(x.t + ".", ...x.p);
   for (const x of PALAVRAS) l.push(x[6], x[7]);
+  for (const x of ORAR) l.push(x[1]);
   for (const x of CENAS) l.push(x[0]);
   for (const x of VERSOS) { const r = lerRef(x); l.push(textoRef(r), refFalada(r)); }
   for (const x of CATECISMO) l.push(x[1], x[2]);
