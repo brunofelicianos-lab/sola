@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sola</title>
+<meta name="description" content="Bíblia, devocional e estudo na tradição reformada.">
+<meta name="theme-color" content="#0b1210">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Sola">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icones/192.png">
+<link rel="apple-touch-icon" href="icones/180.png">
+<link rel="stylesheet" href="app.css">
+</head>
+<body class="no-feed">
+<div id="abrindo"><p>Sola</p></div>
+<main id="feed" aria-label="Feed"></main>
+<div id="cabeca"><b>Sola</b><button id="som"></button></div>
+<main id="tela" hidden></main>
+<nav id="nav" aria-label="Principal"></nav>
+<dialog id="folha"></dialog>
+<div id="aviso" role="status"></div>
+<script src="devocionais.js"></script><script src="cartoes.js"></script><script src="aprofundar.js"></script><script src="shorts.js"></script><script src="series.js"></script><script src="familia.js"></script><script src="base.js"></script><script src="voz.js"></script><script src="cenarios.js"></script><script src="feed.js"></script><script src="habitos.js"></script><script src="episodios.js"></script>
+<script>document.getElementById("nav").innerHTML = [["feed", "feed", "Feed"], ["hoje", "hoje", "Hoje"], ["biblia", "livro", "Bíblia"], ["planos", "plano", "Planos"], ["estudos", "estudo", "Estudos"]].map(([h, i, n]) => `<a href="#/${h}" data-n="${h}">${ic(i)}<span>${n}</span></a>`).join("");</script>
+<script src="telas.js"></script>
+</body>
+</html>
